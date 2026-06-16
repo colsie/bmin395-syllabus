@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMIN395 Syllabus – Principles of Management</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, 'Times New Roman', serif; background: #faf9f7; color: #1a1a1a; font-size: 16px; line-height: 1.7; }
+
+  .hero { background: #e21833; color: #fff; padding: 3rem 2rem 2rem; text-align: center; position: relative; }
+  .hero::after { content: ''; display: block; height: 6px; background: #FFD200; position: absolute; bottom: 0; left: 0; right: 0; }
+  .hero .tag { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #FFD200; margin-bottom: 0.75rem; }
+  .hero h1 { font-size: 2rem; font-weight: 400; margin-bottom: 0.5rem; }
+  .hero .sub { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 14px; color: rgba(255,255,255,0.8); margin-bottom: 2rem; }
+  .nav-pills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .nav-pill { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; padding: 6px 18px; border-radius: 20px; border: 1.5px solid rgba(255,255,255,0.35); color: rgba(255,255,255,0.9); cursor: pointer; background: transparent; transition: all 0.2s; }
+  .nav-pill:hover, .nav-pill.active { background: #FFD200; color: #7B0000; border-color: #FFD200; font-weight: 700; }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .section-title { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #888; margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 2px solid #e21833; }
+
+  .card { background: #fff; border-radius: 10px; padding: 1.5rem; margin-bottom: 1rem; border: 1px solid #e8e4e0; }
+  .card h3 { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 15px; font-weight: 600; color: #7B0000; margin-bottom: 0.5rem; }
+  .card p { font-size: 15px; color: #444; }
+
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 1.5rem; }
+  .info-chip { background: #fff; border: 1px solid #e8e4e0; border-radius: 10px; padding: 1rem; text-align: center; border-top: 3px solid #e21833; }
+  .info-chip .label { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #888; margin-bottom: 4px; }
+  .info-chip .value { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 14px; font-weight: 600; color: #7B0000; }
+
+  .objectives-list { list-style: none; }
+  .objectives-list li { padding: 0.75rem 1rem 0.75rem 3rem; margin-bottom: 0.5rem; background: #fff; border-radius: 8px; border: 1px solid #e8e4e0; font-size: 15px; color: #333; position: relative; }
+  .objectives-list li::before { content: counter(obj); counter-increment: obj; position: absolute; left: 0.85rem; top: 0.75rem; background: #e21833; color: #fff; width: 22px; height: 22px; border-radius: 50%; font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .objectives-list { counter-reset: obj; }
+
+  .unit-grid { display: grid; gap: 12px; }
+  .unit-card { background: #fff; border-radius: 10px; border: 1px solid #e8e4e0; overflow: hidden; }
+  .unit-header { display: flex; align-items: center; gap: 12px; padding: 1rem 1.25rem; cursor: pointer; user-select: none; }
+  .unit-num { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1px; background: #e21833; color: #fff; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+  .unit-title { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 15px; font-weight: 600; color: #7B0000; flex: 1; }
+  .unit-toggle { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 18px; color: #aaa; transition: transform 0.2s; }
+  .unit-body { display: none; padding: 0 1.25rem 1rem; border-top: 1px solid #f2efeb; }
+  .unit-body.open { display: block; }
+  .unit-toggle.open { transform: rotate(180deg); }
+  .chapter-list { list-style: none; margin-top: 0.5rem; }
+  .chapter-list li { padding: 6px 0; font-size: 14px; color: #555; border-bottom: 1px solid #f5f2ee; display: flex; align-items: center; gap: 8px; }
+  .chapter-list li:last-child { border-bottom: none; }
+  .chapter-list li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #e21833; flex-shrink: 0; }
+
+  .grade-bar-wrap { margin-bottom: 1rem; }
+  .grade-bar-label { font-family: 'Helvetica Neue', Arial, sans-serif; display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+  .grade-bar-label .name { color: #444; font-weight: 500; }
+  .grade-bar-label .pts { color: #7B0000; font-weight: 700; }
+  .grade-bar-track { background: #f2efeb; border-radius: 4px; height: 10px; }
+  .grade-bar-fill { height: 10px; border-radius: 4px; background: #e21833; transition: width 0.6s ease; }
+  .grade-total { font-family: 'Helvetica Neue', Arial, sans-serif; text-align: right; font-size: 13px; color: #888; margin-top: 0.5rem; }
+
+  .grade-table { width: 100%; border-collapse: collapse; font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 14px; }
+  .grade-table th { text-align: left; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: #888; padding: 0.5rem; border-bottom: 1.5px solid #e8e4e0; }
+  .grade-table td { padding: 0.5rem; border-bottom: 1px solid #f2efeb; color: #333; }
+  .grade-table tr:last-child td { border-bottom: none; }
+  .grade-badge { display: inline-block; font-weight: 700; padding: 2px 10px; border-radius: 20px; font-size: 13px; background: #f2efeb; color: #7B0000; }
+  .grade-badge.a { background: #d4edda; color: #155724; }
+  .grade-badge.b { background: #cce5ff; color: #004085; }
+  .grade-badge.c { background: #fff3cd; color: #856404; }
+  .grade-badge.d { background: #f8d7da; color: #721c24; }
+  .grade-badge.f { background: #f5c6cb; color: #721c24; }
+
+  .policy-accordion { margin-bottom: 0.5rem; }
+  .policy-header { display: flex; justify-content: space-between; align-items: center; cursor: pointer; padding: 1rem 1.25rem; background: #fff; border: 1px solid #e8e4e0; border-radius: 10px; user-select: none; }
+  .policy-header.open { border-radius: 10px 10px 0 0; border-bottom-color: #f2efeb; }
+  .policy-title { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 15px; font-weight: 600; color: #7B0000; }
+  .policy-toggle { font-size: 18px; color: #aaa; transition: transform 0.2s; }
+  .policy-toggle.open { transform: rotate(180deg); }
+  .policy-body { display: none; background: #fff; border: 1px solid #e8e4e0; border-top: none; border-radius: 0 0 10px 10px; padding: 1rem 1.25rem; font-size: 15px; color: #444; line-height: 1.7; }
+  .policy-body.open { display: block; }
+
+  .ai-table { width: 100%; border-collapse: collapse; font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; margin-top: 1rem; }
+  .ai-table th { background: #7B0000; color: #FFD200; text-align: center; padding: 8px; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
+  .ai-table td { padding: 8px; text-align: center; border: 1px solid #e8e4e0; }
+  .ai-table td:first-child { text-align: left; font-weight: 600; color: #7B0000; }
+  .ai-table .ai-yes { color: #155724; font-weight: 700; font-size: 16px; }
+  .ai-table .ai-no { color: #721c24; font-weight: 700; font-size: 16px; }
+
+  .resource-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .resource-card { background: #fff; border: 1px solid #e8e4e0; border-radius: 10px; padding: 1.25rem; border-left: 4px solid #e21833; }
+  .resource-card .icon { font-size: 24px; margin-bottom: 8px; }
+  .resource-card h4 { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 14px; font-weight: 700; color: #7B0000; margin-bottom: 4px; }
+  .resource-card p { font-size: 13px; color: #666; line-height: 1.5; }
+  .resource-card a { color: #e21833; font-size: 13px; font-weight: 600; text-decoration: underline; display: inline-block; margin-top: 6px; }
+
+  .pledge-box { background: #7B0000; color: #FFD200; border-radius: 10px; padding: 1.5rem; font-style: italic; font-size: 16px; line-height: 1.7; margin-top: 1rem; text-align: center; }
+
+  footer { text-align: center; padding: 2rem; font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 12px; color: #aaa; }
+  footer span { color: #e21833; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="tag">Robert H. Smith School of Business · University of Maryland</div>
+  <h1>Principles of Management</h1>
+  <div class="sub">BMIN395-WB21 · Summer 2026 · Prof. Nicole M. Coomber, PhD</div>
+  <div class="nav-pills">
+    <button class="nav-pill active" onclick="show('overview')">Overview</button>
+    <button class="nav-pill" onclick="show('course')">Course Content</button>
+    <button class="nav-pill" onclick="show('grades')">Grades & Points</button>
+    <button class="nav-pill" onclick="show('policies')">Policies</button>
+    <button class="nav-pill" onclick="show('resources')">Resources</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- OVERVIEW -->
+  <div id="overview" class="section active">
+    <div class="section-title">Course at a glance</div>
+    <div class="info-grid">
+      <div class="info-chip"><div class="label">Course</div><div class="value">BMIN395-WB21</div></div>
+      <div class="info-chip"><div class="label">Credits</div><div class="value">3</div></div>
+      <div class="info-chip"><div class="label">Format</div><div class="value">Online (Async)</div></div>
+      <div class="info-chip"><div class="label">Professor</div><div class="value">Dr. Coomber</div></div>
+      <div class="info-chip"><div class="label">Email</div><div class="value" style="font-size:12px">ncottre@umd.edu</div></div>
+      <div class="info-chip"><div class="label">Response Time</div><div class="value">Within 48 hrs</div></div>
+    </div>
+
+    <div class="card">
+      <h3>What is this course about?</h3>
+      <p>An introduction to the four functions of management: <strong>planning, organizing, leading, and controlling</strong>. This course is designed to help your working life be awesome — whether you're managing a group project, working an internship, or leading a team down the road.</p>
+    </div>
+
+    <div class="section-title" style="margin-top:2rem">Learning objectives</div>
+    <ul class="objectives-list">
+      <li>Articulate key concepts and theories in management</li>
+      <li>Explain how planning, organizing, leading, and controlling work in real organizations</li>
+      <li>Develop self-awareness of your strengths and weaknesses as a manager and leader</li>
+      <li>Practice critical thinking, interpersonal skills, leadership, and written communication</li>
+    </ul>
+
+    <div class="section-title" style="margin-top:2rem">Required textbook</div>
+    <div class="card">
+      <h3>Management: An Interactive Approach</h3>
+      <p>Mollica, K., and Coomber, N.M. (2022). Pearson: Boston, MA.<br>
+      <em style="font-size:14px;color:#888;">Purchase through the <strong>Access Pearson</strong> link in Canvas. A portion of royalties benefit the UMD Student Crisis Fund.</em></p>
+    </div>
+
+    <div class="section-title" style="margin-top:2rem">What to do each chapter</div>
+    <ul class="objectives-list" style="counter-reset: obj;">
+      <li>Watch the Big Idea videos</li>
+      <li>Read the chapter &amp; complete interactive activities in Revel (Get Started, Self-Assessments, Check Your Understanding, Mini-Sim, Concept Check)</li>
+      <li>Complete the End-of-Chapter Quiz (Revel)</li>
+    </ul>
+  </div>
+
+  <!-- COURSE CONTENT -->
+  <div id="course" class="section">
+    <div class="section-title">Course units &amp; chapters</div>
+    <div class="unit-grid">
+
+      <div class="unit-card">
+        <div class="unit-header" onclick="toggleUnit(this)">
+          <div class="unit-num">Unit 1</div>
+          <div class="unit-title">Introduction to Management</div>
+          <div class="unit-toggle">▾</div>
+        </div>
+        <div class="unit-body">
+          <ul class="chapter-list">
+            <li>Ch 1: Management and Ethics in a Global World</li>
+            <li>Ch 2: Managing Yourself</li>
+            <li>Ch 3: Organizational Environment and Culture</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="unit-card">
+        <div class="unit-header" onclick="toggleUnit(this)">
+          <div class="unit-num">Unit 2</div>
+          <div class="unit-title">Planning Function of Management</div>
+          <div class="unit-toggle">▾</div>
+        </div>
+        <div class="unit-body">
+          <ul class="chapter-list">
+            <li>Ch 4: Decision-Making</li>
+            <li>Ch 5: Planning &amp; Strategic Management</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="unit-card">
+        <div class="unit-header" onclick="toggleUnit(this)">
+          <div class="unit-num">Unit 3</div>
+          <div class="unit-title">Organizing Function of Management</div>
+          <div class="unit-toggle">▾</div>
+        </div>
+        <div class="unit-body">
+          <ul class="chapter-list">
+            <li>Ch 6: Organizational Structure</li>
+            <li>Ch 7: Teams in Organizations</li>
+            <li>Ch 8: Human Resource Management</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="unit-card">
+        <div class="unit-header" onclick="toggleUnit(this)">
+          <div class="unit-num">Unit 4</div>
+          <div class="unit-title">Leading Function of Management</div>
+          <div class="unit-toggle">▾</div>
+        </div>
+        <div class="unit-body">
+          <ul class="chapter-list">
+            <li>Ch 9: Individual Differences &amp; Diversity</li>
+            <li>Ch 10: Leadership</li>
+            <li>Ch 11: Motivation</li>
+            <li>Ch 12: Communication</li>
+            <li>Ch 13: Innovation, Change, and Entrepreneurship</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="unit-card">
+        <div class="unit-header" onclick="toggleUnit(this)">
+          <div class="unit-num">Unit 5</div>
+          <div class="unit-title">Controlling Function of Management</div>
+          <div class="unit-toggle">▾</div>
+        </div>
+        <div class="unit-body">
+          <ul class="chapter-list">
+            <li>Ch 14: Managerial Control</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- GRADES -->
+  <div id="grades" class="section">
+    <div class="section-title">Points breakdown</div>
+
+    <div class="card" style="margin-bottom:1.5rem">
+      <div class="grade-bar-wrap">
+        <div class="grade-bar-label"><span class="name">Unit Exams (5)</span><span class="pts">210 pts</span></div>
+        <div class="grade-bar-track"><div class="grade-bar-fill" style="width:52.5%"></div></div>
+      </div>
+      <div class="grade-bar-wrap">
+        <div class="grade-bar-label"><span class="name">Textbook Assignments (14 chapters × 10 pts)</span><span class="pts">140 pts</span></div>
+        <div class="grade-bar-track"><div class="grade-bar-fill" style="width:35%"></div></div>
+      </div>
+      <div class="grade-bar-wrap">
+        <div class="grade-bar-label"><span class="name">Experiential Assignment</span><span class="pts">40 pts</span></div>
+        <div class="grade-bar-track"><div class="grade-bar-fill" style="width:10%"></div></div>
+      </div>
+      <div class="grade-bar-wrap">
+        <div class="grade-bar-label"><span class="name">Syllabus Quiz</span><span class="pts">10 pts</span></div>
+        <div class="grade-bar-track"><div class="grade-bar-fill" style="width:2.5%"></div></div>
+      </div>
+      <div class="grade-total">Total: 400 points · No rounding up</div>
+    </div>
+
+    <div class="section-title">Grade cutoffs</div>
+    <div class="card">
+      <table class="grade-table">
+        <thead>
+          <tr><th>Grade</th><th>Points</th><th>Percentage</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="grade-badge a">A+</span></td><td>390</td><td>97.5%</td></tr>
+          <tr><td><span class="grade-badge a">A</span></td><td>370</td><td>92.5%</td></tr>
+          <tr><td><span class="grade-badge a">A–</span></td><td>360</td><td>90.0%</td></tr>
+          <tr><td><span class="grade-badge b">B+</span></td><td>350</td><td>87.5%</td></tr>
+          <tr><td><span class="grade-badge b">B</span></td><td>330</td><td>82.5%</td></tr>
+          <tr><td><span class="grade-badge b">B–</span></td><td>320</td><td>80.0%</td></tr>
+          <tr><td><span class="grade-badge c">C+</span></td><td>310</td><td>77.5%</td></tr>
+          <tr><td><span class="grade-badge c">C</span></td><td>290</td><td>72.5%</td></tr>
+          <tr><td><span class="grade-badge c">C–</span></td><td>280</td><td>70.0%</td></tr>
+          <tr><td><span class="grade-badge d">D+</span></td><td>270</td><td>67.5%</td></tr>
+          <tr><td><span class="grade-badge d">D</span></td><td>250</td><td>62.5%</td></tr>
+          <tr><td><span class="grade-badge d">D–</span></td><td>240</td><td>60.0%</td></tr>
+          <tr><td><span class="grade-badge f">F</span></td><td>0</td><td>0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title" style="margin-top:2rem">Grade calculator</div>
+    <div class="card">
+      <p style="font-size:14px;color:#888;margin-bottom:1rem;">Enter your scores to estimate your current grade.</p>
+      <div style="display:grid;gap:12px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <label style="font-family:sans-serif;font-size:13px;color:#555;width:260px;">Syllabus Quiz (out of 10)</label>
+          <input type="number" id="c-syl" min="0" max="10" value="10" style="width:80px;font-family:sans-serif;font-size:14px;padding:6px 10px;border:1px solid #ddd;border-radius:6px;" oninput="calcGrade()">
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <label style="font-family:sans-serif;font-size:13px;color:#555;width:260px;">Unit Exams total (out of 210)</label>
+          <input type="number" id="c-exams" min="0" max="210" placeholder="0" style="width:80px;font-family:sans-serif;font-size:14px;padding:6px 10px;border:1px solid #ddd;border-radius:6px;" oninput="calcGrade()">
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <label style="font-family:sans-serif;font-size:13px;color:#555;width:260px;">Textbook Assignments total (out of 140)</label>
+          <input type="number" id="c-text" min="0" max="140" placeholder="0" style="width:80px;font-family:sans-serif;font-size:14px;padding:6px 10px;border:1px solid #ddd;border-radius:6px;" oninput="calcGrade()">
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <label style="font-family:sans-serif;font-size:13px;color:#555;width:260px;">Experiential Assignment (out of 40)</label>
+          <input type="number" id="c-exp" min="0" max="40" placeholder="0" style="width:80px;font-family:sans-serif;font-size:14px;padding:6px 10px;border:1px solid #ddd;border-radius:6px;" oninput="calcGrade()">
+        </div>
+      </div>
+      <div id="grade-result" style="margin-top:1.5rem;padding:1rem;background:#fff3cd;border-radius:8px;font-family:sans-serif;text-align:center;display:none;">
+        <div style="font-size:13px;color:#888;margin-bottom:4px;">Your estimated total</div>
+        <div id="grade-pts" style="font-size:28px;font-weight:700;color:#7B0000;"></div>
+        <div id="grade-letter" style="font-size:16px;font-weight:600;margin-top:4px;color:#e21833;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POLICIES -->
+  <div id="policies" class="section">
+    <div class="section-title">Course policies</div>
+
+    <div class="policy-accordion">
+      <div class="policy-header" onclick="togglePolicy(this)">
+        <span class="policy-title">⏰ Late Policy</span>
+        <span class="policy-toggle">▾</span>
+      </div>
+      <div class="policy-body">
+        <p>Because this is an asynchronous course, you are responsible for managing your own schedule. <strong>Any late work receives a 0 — no exceptions.</strong> Plan ahead for travel, religious observances, or other obligations.</p>
+        <p style="margin-top:0.75rem;">For Major Scheduled Graded Events (end-of-unit exams), only University-approved absences will be accepted: religious observance, unforeseen documented circumstances, or documented illness.</p>
+      </div>
+    </div>
+
+    <div class="policy-accordion" style="margin-top:6px;">
+      <div class="policy-header" onclick="togglePolicy(this)">
+        <span class="policy-title">🤖 Generative AI Policy</span>
+        <span class="policy-toggle">▾</span>
+      </div>
+      <div class="policy-body">
+        <p><strong>You may use Gen AI as:</strong> a study tool (ask it to quiz you on a topic) or a brainstorming tool for reflection assignments.</p>
+        <p style="margin-top:0.75rem;"><strong>You may NOT:</strong> submit AI-generated work as your own. Cite all AI usage with an "AI usage statement."</p>
+        <div style="margin-top:1rem;">
+          <table class="ai-table">
+            <thead>
+              <tr>
+                <th style="text-align:left;">Assignment</th>
+                <th>Open Notes</th>
+                <th>Use Book</th>
+                <th>Ask Friends</th>
+                <th>Search Online</th>
+                <th>Work in Groups</th>
+                <th>Use AI*</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Unit Exams</td><td class="ai-no">✕</td><td class="ai-no">✕</td><td class="ai-no">✕</td><td class="ai-no">✕</td><td class="ai-no">✕</td><td class="ai-no">✕</td></tr>
+              <tr><td>Experiential Assignment</td><td class="ai-yes">✓</td><td class="ai-yes">✓</td><td class="ai-no">✕</td><td class="ai-yes">✓</td><td class="ai-no">✕</td><td class="ai-yes">✓*</td></tr>
+              <tr><td>Textbook Assignments</td><td class="ai-yes">✓</td><td class="ai-yes">✓</td><td class="ai-no">✕</td><td class="ai-yes">✓</td><td class="ai-no">✕</td><td class="ai-no">✕</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:12px;color:#888;margin-top:6px;">*AI use must be disclosed where permitted.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="policy-accordion" style="margin-top:6px;">
+      <div class="policy-header" onclick="togglePolicy(this)">
+        <span class="policy-title">📜 Academic Integrity</span>
+        <span class="policy-toggle">▾</span>
+      </div>
+      <div class="policy-body">
+        <p>The Smith School takes academic integrity seriously. Course assistance sites like CourseHero are not permitted unless the instructor explicitly says so. Collaboration on graded assignments (sharing quiz answers, exam answers, etc.) is strictly prohibited.</p>
+        <p style="margin-top:0.75rem;">On every exam or assignment, you must include the honor pledge:</p>
+        <div class="pledge-box">"I pledge on my honor that I have not given or received any unauthorized assistance on this exam/assignment."</div>
+      </div>
+    </div>
+
+    <div class="policy-accordion" style="margin-top:6px;">
+      <div class="policy-header" onclick="togglePolicy(this)">
+        <span class="policy-title">💬 Communication Expectations</span>
+        <span class="policy-toggle">▾</span>
+      </div>
+      <div class="policy-body">
+        <p>The teaching team will respond to emails within <strong>48 hours</strong> and return grades within <strong>5 business days</strong> of the due date.</p>
+        <p style="margin-top:0.75rem;">This is an async course — work whenever works for you! Just keep in mind that faculty and TAs may not respond instantly to late-night or weekend emails. For faster responses, email during normal business hours.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RESOURCES -->
+  <div id="resources" class="section">
+    <div class="section-title">Campus resources</div>
+    <div class="resource-grid">
+      <div class="resource-card">
+        <div class="icon">♿</div>
+        <h4>Accessibility & Disability Service</h4>
+        <p>Request accommodations as early as possible. Contact ADS at 301-314-7682.</p>
+        <a href="https://www.counseling.umd.edu/ads/" target="_blank">Visit ADS →</a>
+      </div>
+      <div class="resource-card">
+        <div class="icon">✍️</div>
+        <h4>Writing Center</h4>
+        <p>Sharpen your communication skills and improve your grade — schedule an appointment.</p>
+        <a href="http://www.english.umd.edu/academics/writingcenter/schedule" target="_blank">Schedule →</a>
+      </div>
+      <div class="resource-card">
+        <div class="icon">🧠</div>
+        <h4>Counseling Center</h4>
+        <p>Mental health support available at the Shoemaker Building. 301-314-7651.</p>
+        <a href="https://www.counseling.umd.edu/" target="_blank">Learn more →</a>
+      </div>
+      <div class="resource-card">
+        <div class="icon">📚</div>
+        <h4>Academic Support Services</h4>
+        <p>Tutoring and academic support for all students.</p>
+        <a href="http://tutoring.umd.edu/" target="_blank">Visit →</a>
+      </div>
+      <div class="resource-card">
+        <div class="icon">🛡️</div>
+        <h4>Title IX / CARE</h4>
+        <p>Confidential support for sexual assault or interpersonal violence. 301-741-3442.</p>
+        <a href="https://health.umd.edu/CARE" target="_blank">CARE to Stop Violence →</a>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:2rem">About Prof. Coomber</div>
+    <div class="card">
+      <p>Nicole M. Coomber, Ph.D. completed her doctorate in Education Policy and Leadership at the University of Maryland's College of Education. She is a Clinical Professor in Management &amp; Organization at the Robert H. Smith School of Business and Assistant Dean for Experiential Learning. She teaches organizational behavior, management consulting, and leadership across undergraduate, MBA, and online MBA programs.</p>
+      <p style="margin-top:0.75rem;font-size:14px;color:#888;">📧 ncottre@umd.edu · Office hours via Zoom — check Canvas for current schedule</p>
+    </div>
+
+    <div class="section-title" style="margin-top:2rem">Course evaluation</div>
+    <div class="card">
+      <p>Please complete your course evaluation at <a href="https://www.courseevalum.umd.edu/" target="_blank" style="color:#1a2744;font-weight:600;">CourseEvalUM</a>. All information is confidential. Students who complete evaluations get access to evaluation reports for thousands of courses.</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>BMIN395 · Summer 2026 · <span>University of Maryland, Robert H. Smith School of Business</span></footer>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function toggleUnit(header) {
+  const body = header.nextElementSibling;
+  const toggle = header.querySelector('.unit-toggle');
+  body.classList.toggle('open');
+  toggle.classList.toggle('open');
+}
+
+function togglePolicy(header) {
+  const body = header.nextElementSibling;
+  const toggle = header.querySelector('.policy-toggle');
+  body.classList.toggle('open');
+  toggle.classList.toggle('open');
+  header.classList.toggle('open');
+}
+
+function calcGrade() {
+  const syl = parseFloat(document.getElementById('c-syl').value) || 0;
+  const exams = parseFloat(document.getElementById('c-exams').value) || 0;
+  const text = parseFloat(document.getElementById('c-text').value) || 0;
+  const exp = parseFloat(document.getElementById('c-exp').value) || 0;
+  const total = syl + exams + text + exp;
+  const pct = total / 400;
+
+  let letter = 'F';
+  if (total >= 390) letter = 'A+';
+  else if (total >= 370) letter = 'A';
+  else if (total >= 360) letter = 'A−';
+  else if (total >= 350) letter = 'B+';
+  else if (total >= 330) letter = 'B';
+  else if (total >= 320) letter = 'B−';
+  else if (total >= 310) letter = 'C+';
+  else if (total >= 290) letter = 'C';
+  else if (total >= 280) letter = 'C−';
+  else if (total >= 270) letter = 'D+';
+  else if (total >= 250) letter = 'D';
+  else if (total >= 240) letter = 'D−';
+
+  const result = document.getElementById('grade-result');
+  result.style.display = 'block';
+  document.getElementById('grade-pts').textContent = total + ' / 400 pts (' + Math.round(pct * 1000) / 10 + '%)';
+  document.getElementById('grade-letter').textContent = 'Estimated Grade: ' + letter;
+}
+</script>
+</body>
+</html>
